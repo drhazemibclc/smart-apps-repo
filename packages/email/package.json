@@ -1,0 +1,38 @@
+{
+	"name": "@smart/email",
+	"version": "1.0.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./src/index.ts"
+		}
+	},
+	"scripts": {
+		"build": "tsc",
+		"clean": "git clean -xdf .cache .turbo dist node_modules",
+		"dev": "tsc --watch",
+		"dev:email": "email dev --dir src/emails --port 6969",
+		"format": "prettier --check . --ignore-path ../../.gitignore",
+		"lint": "eslint",
+		"typecheck": "tsc --noEmit"
+	},
+
+	"dependencies": {
+		"@react-email/components": "^0.5.1",
+		"@smart/validators": "workspace:*",
+		"resend": "^6.0.1"
+	},
+	"devDependencies": {
+		"@react-email/preview-server": "4.2.8",
+		"@smart/biome-config": "workspace:*",
+
+		"@smart/tsconfig": "workspace:*",
+		"eslint": "catalog:",
+		"prettier": "catalog:",
+		"react-email": "^4.2.8",
+		"typescript": "catalog:"
+	}
+}

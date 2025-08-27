@@ -1,0 +1,12 @@
+{
+	"extends": "@smart/tsconfig/react.json",
+	"compilerOptions": {
+		"rootDir": "src",
+		"baseUrl": ".",
+		"paths": {
+			"@smart/ui/*": ["./src/*"]
+		}
+	},
+	"include": ["src"],
+	"exclude": ["node_modules"]
+}

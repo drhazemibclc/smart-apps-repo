@@ -1,0 +1,33 @@
+{
+	"name": "@smart/shared",
+	"version": "1.0.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./src/index.ts"
+		}
+	},
+	"scripts": {
+		"build": "tsc",
+		"clean": "git clean -xdf .cache .turbo dist node_modules",
+		"dev": "tsc --watch",
+		"format": "biome format .  --write . --log-file ../../.biomelog",
+		"lint": "biome lint . --write",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"lodash": "^4.17.21",
+		"zod": "^4.1.3",
+		"zustand": "^5.0.8"
+	},
+	"devDependencies": {
+		"@smart/biome-config": "workspace:*",
+		"@smart/tsconfig": "workspace:*",
+		"eslint": "catalog:",
+		"prettier": "catalog:",
+		"typescript": "catalog:"
+	}
+}

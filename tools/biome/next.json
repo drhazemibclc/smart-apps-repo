@@ -1,0 +1,41 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.2.2/schema.json",
+	"extends": ["./library.json"],
+	"linter": {
+		"rules": {
+			"recommended": true,
+			"a11y": {
+				"recommended": true,
+				"useButtonType": "error",
+				"useKeyWithClickEvents": "error",
+				"useValidAnchor": "error"
+			},
+			"security": {
+				"recommended": true,
+				"noDangerouslySetInnerHtml": "error"
+			},
+			"suspicious": {
+				"noArrayIndexKey": "error",
+				"noExplicitAny": "error"
+			},
+			"style": {
+				"noDefaultExport": "off",
+				"useImportType": "error",
+				"useConsistentArrayType": {
+					"level": "error",
+					"options": { "syntax": "shorthand" }
+				}
+			}
+		}
+	},
+	"files": {
+		"includes": [
+			"**",
+			"!**/node_modules",
+			"!**/.next",
+			"!**/dist",
+			"!**/public",
+			"!**/next-env.d.ts"
+		]
+	}
+}

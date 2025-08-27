@@ -1,0 +1,42 @@
+{
+	"name": "@smart/uploader",
+	"version": "1.0.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./src/index.ts"
+		},
+		"./react": {
+			"types": "./dist/react.d.ts",
+			"default": "./src/react.ts"
+		},
+		"./next": {
+			"types": "./dist/next.d.ts",
+			"default": "./src/next.ts"
+		}
+	},
+	"scripts": {
+		"build": "tsc",
+		"clean": "git clean -xdf .cache .turbo dist node_modules",
+		"dev": "tsc --watch",
+		"format": "prettier --check . --ignore-path ../../.gitignore",
+		"lint": "eslint",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@smart/auth": "workspace:*",
+		"@smart/validators": "workspace:*",
+		"@uploadthing/react": "7.3.3",
+		"uploadthing": "7.7.4"
+	},
+	"devDependencies": {
+		"@smart/biome-config": "workspace:*",
+		"@smart/tsconfig": "workspace:*",
+		"eslint": "catalog:",
+		"prettier": "catalog:",
+		"typescript": "catalog:"
+	}
+}

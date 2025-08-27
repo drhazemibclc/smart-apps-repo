@@ -1,0 +1,89 @@
+{
+	"$schema": "./node_modules/turbo/schema.json",
+	"ui": "tui",
+	"tasks": {
+		"build": {
+			"dependsOn": ["^build", "^db:generate"],
+			"outputs": [
+				".next/**",
+				"!.next/cache/**",
+				".cache/tsbuildinfo.json",
+				"dist/**"
+			],
+
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+
+			"env": ["DATABASE_URL"]
+		},
+		"clean": {
+			"dependsOn": ["^clean"],
+			"cache": false
+		},
+		"//#clean": {
+			"cache": false
+		},
+		"dev": {
+			"dependsOn": ["^db:generate", "^dev"],
+
+			"cache": false,
+			"persistent": false
+		},
+		"db:generate": {
+			"cache": false
+		},
+		"db:migrate": {
+			"cache": false,
+			"persistent": true
+		},
+		"db:deploy": {
+			"cache": false
+		},
+		"//#format": {},
+		"//#lint": {
+			"cache": false
+		},
+		"format": {
+			"dependsOn": ["^format"],
+			"outputs": [".cache/prettiercache"],
+			"outputLogs": "new-only"
+		},
+		"lint": {
+			"dependsOn": ["^lint"],
+			"outputs": [".cache/eslintcache"],
+			"outputLogs": "new-only"
+		},
+		"typecheck": {
+			"dependsOn": ["^typecheck"],
+			"outputs": [".cache/tsbuildinfo.json"],
+			"outputLogs": "new-only"
+		}
+	},
+	"globalEnv": [
+		"CORS_ORIGIN",
+		"GITHUB_CLIENT_ID",
+		"GITHUB_CLIENT_SECRET",
+		"BETTER_AUTH_URL",
+		"BETTER_AUTH_SECRET",
+
+		"DATABASE_URL",
+		"DATABASE_URL_UNPOOLED",
+
+		"UPLOADTHING_TOKEN",
+		"RESEND_TOKEN",
+
+		"NEXT_PUBLIC_APP_URL",
+		"NEXT_PUBLIC_DASHBOARD_URL",
+
+		"PORT"
+	],
+	"globalPassThroughEnv": [
+		"CI",
+		"NODE_ENV",
+		"SKIP_ENV_VALIDATION",
+		"VERCEL",
+		"VERCEL_ENV",
+		"VERCEL_URL",
+		"VERCEL_PROJECT_PRODUCTION_URL",
+		"npm_lifecycle_event"
+	]
+}

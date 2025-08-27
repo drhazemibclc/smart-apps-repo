@@ -1,0 +1,46 @@
+{
+	"name": "@smart/clinic",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "bun with-env next build",
+		"clean": "git clean -xdf .cache .next .turbo node_modules",
+		"dev": "bun with-env next dev  --turbopack --port 3000",
+		"format": "prettier --check . --ignore-path ../../.gitignore",
+		"lint": "eslint",
+		"start": "bun with-env next start  --port 3000",
+		"typecheck": "tsc --noEmit",
+		"with-env": "dotenv -e ../../.env --"
+	},
+	"dependencies": {
+		"@smart/api": "workspace:*",
+		"@smart/auth": "workspace:*",
+		"@smart/database": "workspace:*",
+		"@smart/email": "workspace:*",
+		"@smart/ui": "workspace:*",
+		"@smart/uploader": "workspace:*",
+		"@smart/validators": "workspace:*",
+		"@tanstack/react-query": "catalog:api",
+		"@trpc/client": "catalog:api",
+		"@trpc/tanstack-react-query": "catalog:api",
+		"next": "^15.5.2",
+		"nuqs": "^2.5.1",
+		"react": "catalog:react",
+		"react-dom": "catalog:react"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.2.2",
+		"@smart/biome-config": "workspace:*",
+		"@smart/tsconfig": "workspace:*",
+		"@tailwindcss/postcss": "catalog:tailwind",
+		"@types/node": "catalog:",
+		"@types/react": "catalog:react",
+		"@types/react-dom": "catalog:react",
+		"dotenv-cli": "catalog:",
+		"eslint": "catalog:",
+		"prettier": "catalog:",
+		"tailwindcss": "catalog:tailwind",
+		"typescript": "catalog:"
+	}
+}

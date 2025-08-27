@@ -1,0 +1,17 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.2.2/schema.json",
+	"extends": ["./tools/biome/library.json"],
+	"files": {
+		"includes": [
+			"**",
+			"!**/node_modules",
+			"!**/.next",
+			"!**/dist",
+			"!**/.turbo",
+			"!packages/ui/components.json",
+			"!commitlint.config.js",
+			"!.lintstagedrc.js",
+			"!apps/docs/.source/source.config.mjs"
+		]
+	}
+}
